@@ -3,8 +3,8 @@
 Chạy ở thư mục gốc repo (Windows dùng `py`, macOS/Linux dùng `python3`):
 
   py tools/cvat_task.py plan [m1]       xem task và tệp sẽ tạo, không gọi CVAT
-  py tools/cvat_task.py create m1       tạo project (nếu thiếu) và task còn thiếu, tải clip, kiểm 50 frame,
-                                        in link job
+  py tools/cvat_task.py create m1       tạo project (nếu thiếu) và task cho các clip đã có trong data/clips/,
+                                        kiểm 50 frame, in link job; clip còn thiếu được bỏ qua và liệt kê
   py tools/cvat_task.py export m1 v0    xuất overlap clip vào submission/cvat_export/v0/
   py tools/cvat_task.py export m1 v1    xuất mọi clip của m1 vào submission/cvat_export/v1/
   py tools/cvat_task.py check           kiểm mọi XML trong submission/cvat_export/ (không gọi CVAT)
@@ -13,6 +13,9 @@ Mỗi thành viên dùng CVAT local riêng. Vì mỗi CVAT đánh số task từ
 có thể trùng ID và svmlab.iaa_video / gold_compare sẽ từ chối. Script tránh việc này khi tạo task thật:
 task overlap của m1, m2, m3 và team-gold phải có ID tận cùng bằng 1, 2, 3, 4. Nếu ID vừa cấp lệch đuôi,
 script xóa task rỗng vừa tạo và tạo lại (CVAT không dùng lại ID đã xóa), tối đa 12 lần. XML không bị sửa.
+
+Chạy lại create được khi có thêm video. Task đã có dữ liệu được giữ nguyên (không tải lại, không tạo trùng);
+script không bao giờ xóa task có từ trước. Task có vấn đề (sai đuôi ID, sai số frame, trùng tên) chỉ được báo.
 
 Đăng nhập bằng biến môi trường CVAT_TOKEN (access token tạo trong trang cá nhân CVAT), hoặc CVAT_USER và
 CVAT_PASSWORD; thiếu thì script hỏi khi chạy trong terminal. CVAT_URL mặc định http://localhost:8080.
@@ -190,11 +193,15 @@ class Cvat:
                  "Dán lại cvat/labels.json ở Project → Labels → Raw.")
         return pid
 
+    def named(self, name: str) -> list[dict]:
+        """Mọi task trùng đúng tên, ở bất kỳ project nào."""
+        return [t for t in self.call("GET", "/api/tasks", {"name": name, "page_size": 100})["results"]
+                if t["name"] == name]
+
     def task(self, name: str, pid: int) -> dict | None:
-        found = [t for t in self.call("GET", "/api/tasks", {"name": name, "page_size": 100})["results"]
-                 if t["name"] == name and t.get("project_id") == pid]
+        found = [t for t in self.named(name) if t.get("project_id") == pid]
         if len(found) > 1:
-            fail(f"có {len(found)} task tên {name}. Xóa bản thừa trên CVAT rồi chạy lại.")
+            fail(f"có {len(found)} task tên {name}. Kiểm trên CVAT, chỉ giữ một bản rồi chạy lại.")
         return found[0] if found else None
 
     def new_task(self, name: str, pid: int, digit: int | None) -> dict:
@@ -242,36 +249,62 @@ def cmd_plan(member: str | None) -> None:
             print(f"  {m:9} task {name:28} {digit:7} → cvat_export/{rounds:7} ({state})")
 
 
-def cmd_create(member: str) -> None:
+def cmd_create(member: str) -> int:
+    """Tạo phần còn thiếu cho các clip đã có trên máy. Chạy lại được; task có sẵn không bị đụng tới."""
     todo = jobs(member, None)
-    for clip, _ in todo:
-        if not (CLIPS_DIR / f"{clip}.mp4").is_file():
-            fail(f"thiếu data/clips/{clip}.mp4. Tải từ Drive của nhóm, giữ nguyên tên.")
+    missing = [c for c, _ in todo if not (CLIPS_DIR / f"{c}.mp4").is_file()]
+    if len(missing) == len(todo):
+        fail(f"chưa có clip nào của {member} trong data/clips/ (thiếu {', '.join(missing)}). "
+             "Tải từ Drive của nhóm, giữ nguyên tên. Chưa gọi CVAT.")
     api = Cvat()
     pid = api.project()
     overlap = check_assignment()
+    problems = 0
     for clip, name in todo:
         digit = ID_DIGIT.get(member) if clip == overlap else None
-        task = api.task(name, pid)
+        video = CLIPS_DIR / f"{clip}.mp4"
+        found = api.named(name)
+        if len(found) > 1 or (found and found[0].get("project_id") != pid):
+            ids = ", ".join(str(t["id"]) for t in found)
+            print(f"[LỖI]  {name}: trùng tên hoặc nằm ngoài project {PROJECT} (task {ids}). "
+                  "Giữ nguyên, không tạo thêm; kiểm trên CVAT.")
+            problems += 1
+            continue
+        task = found[0] if found else None
         if task is not None and digit is not None and task["id"] % 10 != digit:
-            fail(f"task {task['id']} {name} cần ID tận cùng bằng {digit} để không trùng bản của bạn khác. "
-                 "Nếu chưa gán, xóa task này trên CVAT rồi chạy lại.")
+            print(f"[LỖI]  task {task['id']} {name}: ID cần tận cùng bằng {digit}. Script giữ nguyên task. "
+                  "Nếu chắc chắn chưa gán, tự xóa trên CVAT rồi chạy lại; nếu đã gán, báo Lead.")
+            problems += 1
+            continue
+        had_data = bool(task and task.get("size"))
+        if not had_data and not video.is_file():
+            print(f"[thiếu] {name}: chưa có data/clips/{clip}.mp4, bỏ qua")
+            continue
         if task is None:
             task = api.new_task(name, pid, digit)
             print(f"[tạo]  task {task['id']} {name}")
-        size, width = api.frames(task["id"]) if task.get("size") else (0, 0)
-        if size == 0:
-            data, ctype = multipart({"image_quality": "70"}, "client_files[0]", CLIPS_DIR / f"{clip}.mp4")
+        size, width = api.frames(task["id"]) if had_data else (0, 0)
+        if not had_data:
+            data, ctype = multipart({"image_quality": "70"}, "client_files[0]", video)
             resp = api.call("POST", f"/api/tasks/{task['id']}/data/", data=data, ctype=ctype)
             if resp.get("rq_id"):
                 api.wait(resp["rq_id"], f"tải {clip}.mp4")
             size, width = api.frames(task["id"])
         if size != FRAMES or width != WIDTH:
-            fail(f"task {task['id']} {name} có {size} frame, rộng {width} px (cần {FRAMES} frame, {WIDTH} px). "
-                 "Xóa task này trên CVAT, kiểm lại clip rồi chạy lại.")
+            print(f"[LỖI]  task {task['id']} {name}: {size} frame, rộng {width} px (cần {FRAMES} frame, {WIDTH} px). "
+                  "Script giữ nguyên task. Nếu chắc chắn chưa gán, tự xóa trên CVAT, kiểm lại clip rồi chạy lại.")
+            problems += 1
+            continue
         links = api.job_links(task["id"])
-        print(f"[OK]   task {task['id']} {name}: {size} frame, {width} px · job: {', '.join(links) or 'chưa có'}")
+        note = " (đã có, giữ nguyên)" if had_data else ""
+        print(f"[OK]   task {task['id']} {name}{note}: {size} frame, {width} px · job: {', '.join(links) or 'chưa có'}")
+    if missing:
+        print(f"Clip còn thiếu trên máy: {', '.join(missing)}. "
+              f"Khi có thêm video, chạy lại: py tools/cvat_task.py create {member}")
+    if problems:
+        print(f"{problems} task cần xử lý, xem các dòng [LỖI].")
     print("Mở task trên CVAT và gán ở Track mode. Gán overlap clip độc lập, không xem task của bạn khác.")
+    return 1 if problems else 0
 
 
 def cmd_export(member: str, rnd: str, force: bool) -> None:
@@ -402,7 +435,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "plan":
         cmd_plan(args.member)
     elif args.cmd == "create":
-        cmd_create(args.member)
+        return cmd_create(args.member)
     elif args.cmd == "export":
         cmd_export(args.member, args.round, args.force)
     else:
