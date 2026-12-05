@@ -69,4 +69,4 @@ Chép số liệu vào memo 5 dòng (templates/decision.md). Rủi ro còn lại
 - `NHOM47_clip_174_m3.xml` · `1a15c29eb48b71c013675c79347e4f2ce935f3c9bb87da44210c92ff6d635295`
 - `NHOM47_clip_227_m4.xml` · `1e7cb4a1cbd61c2906a48c531cc247b399267286dd75d8b20518d2b066c41af5`
 - `NHOM47_clip_406_m4.xml` · `f0adcde8dd6b8275e5652998d536d495e4aec0d8368ed0e04089932ff1cf6e9b`
-- `qc2_sheet.csv` · `1ee49dbcffe82d16d4dade79aa390eed5087cd6b8bb4dbf86012af930c7c1426`
+- `qc2_sheet.csv` · `8489e7392bff9179f0d759e5d4deb189fba37a6ff632e3af5b0c9f4da0682059`

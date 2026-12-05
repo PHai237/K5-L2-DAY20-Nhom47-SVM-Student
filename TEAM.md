@@ -16,6 +16,6 @@
 
 Chờ xác nhận: đóng góp của từng người vào guideline v1, changelog, CR, edge case, prelabel_report.md và chuẩn bị dữ liệu. Một số bản thảo tài liệu được soạn với hỗ trợ của trợ lý AI theo yêu cầu của m1; nhãn do annotator tự sửa trên CVAT.
 
-Tính độc lập: m4 không gán overlap clip và là người phân xử team-gold. Team-gold khởi tạo từ bản v1 của m1, nên điểm của m1 so với team-gold có thể thiên cao. m3 kiểm QC team-gold trên clip mình cũng gán. Không ai kiểm QC clip riêng do mình gán. Quyết định phân xử, kết quả QC2 của m2, m3, m4 và quyết định Release được chuyển qua m1 để ghi; thao tác phân xử thực hiện trên CVAT local của m1. QC2 kiểm trên ảnh overlay dựng từ XML v1, không mở lại trong CVAT.
+Tính độc lập: m4 không gán overlap clip và là người phân xử team-gold. Team-gold khởi tạo từ bản v1 của m1, nên điểm của m1 so với team-gold có thể thiên cao. m3 kiểm QC team-gold trên clip mình cũng gán. Không ai kiểm QC clip riêng do mình gán. Thao tác phân xử thực hiện trên CVAT local của m1. QC2 kiểm trên ảnh overlay dựng từ XML v1, không mở lại trong CVAT.
 
 Nếu lớp yêu cầu đối chiếu MSSV, điền thông tin đó qua kênh nộp của lớp.

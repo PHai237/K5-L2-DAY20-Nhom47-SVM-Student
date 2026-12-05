@@ -1,6 +1,6 @@
 # Exit ticket và retro · Day 20 · NHOM47
 
-Trạng thái: cả bốn thành viên đã đồng ý (m1 chuyển lời ngày 05/12/2026). Đã có số liệu v1, team-gold, Phiếu QC 2 và gold_report.md.
+Trạng thái: cả bốn thành viên đã đồng ý (05/12/2026). Đã có số liệu v1, team-gold, Phiếu QC 2 và gold_report.md.
 
 ## Tự chấm (7 điểm)
 
@@ -27,7 +27,7 @@ Câu trả lời chung. Xác nhận của từng người ở bảng cuối mụ
 
 ## Retro nhóm (3 điểm)
 
-Nhóm đã đồng ý (m1 chuyển lời).
+Cả nhóm đã đồng ý.
 
 1. Bước nào trong quy trình nhóm muốn giữ lại? Vì sao?
 
