@@ -1,0 +1,61 @@
+﻿label_id,clip,frame,track_id,label,qc_code,severity,rule_id,ambiguous_pending,note
+Q001,clip_086,6,4,drivable,,,,,"m3 xác nhận đạt, Lead chuyển lại"
+Q002,clip_086,8,0,lane,,,,,"m3 xác nhận đạt, Lead chuyển lại"
+Q003,clip_086,8,3,drivable,,,,,"m3 xác nhận đạt, Lead chuyển lại"
+Q004,clip_086,10,8,road_curb,,,,,"m3 xác nhận đạt, Lead chuyển lại"
+Q005,clip_086,11,6,traffic_sign,,,,,"m3 xác nhận đạt, Lead chuyển lại"
+Q006,clip_086,18,1,lane,,,,,"m3 xác nhận đạt, Lead chuyển lại"
+Q007,clip_086,21,8,road_curb,,,,,"m3 xác nhận đạt, Lead chuyển lại"
+Q008,clip_086,26,0,lane,,,,,"m3 xác nhận đạt, Lead chuyển lại"
+Q009,clip_086,28,7,traffic_sign,,,,,"m3 xác nhận đạt, Lead chuyển lại"
+Q010,clip_086,31,5,lane,,,,,"m3 xác nhận đạt, Lead chuyển lại"
+Q011,clip_086,37,4,drivable,,,,,"m3 xác nhận đạt, Lead chuyển lại"
+Q012,clip_086,38,3,drivable,,,,,"m3 xác nhận đạt, Lead chuyển lại"
+Q013,clip_086,44,0,lane,,,,,"m3 xác nhận đạt, Lead chuyển lại"
+Q014,clip_086,44,7,traffic_sign,,,,,"m3 xác nhận đạt, Lead chuyển lại"
+Q015,clip_086,46,8,road_curb,,,,,"m3 xác nhận đạt, Lead chuyển lại"
+Q016,clip_004,0,1,road_curb,,,,,"m4 xác nhận đạt, Lead chuyển lại"
+Q017,clip_004,6,0,lane,,,,,"m4 xác nhận đạt, Lead chuyển lại"
+Q018,clip_004,13,2,road_curb,,,,,"m4 xác nhận đạt, Lead chuyển lại"
+Q019,clip_004,23,1,road_curb,,,,,"m4 xác nhận đạt, Lead chuyển lại"
+Q020,clip_004,23,2,road_curb,,,,,"m4 xác nhận đạt, Lead chuyển lại"
+Q021,clip_004,24,0,lane,,,,,"m4 xác nhận đạt, Lead chuyển lại"
+Q022,clip_004,35,1,road_curb,,,,,"m4 xác nhận đạt, Lead chuyển lại"
+Q023,clip_004,35,3,drivable,,,,,"m4 xác nhận đạt, Lead chuyển lại"
+Q024,clip_126,2,0,road_curb,,,,,"m4 xác nhận đạt, Lead chuyển lại"
+Q025,clip_126,2,1,drivable,,,,,"m4 xác nhận đạt, Lead chuyển lại"
+Q026,clip_126,11,2,road_curb,,,,,"m4 xác nhận đạt, Lead chuyển lại"
+Q027,clip_126,17,1,drivable,,,,,"m4 xác nhận đạt, Lead chuyển lại"
+Q028,clip_126,28,2,road_curb,,,,,"m4 xác nhận đạt, Lead chuyển lại"
+Q029,clip_126,35,0,road_curb,,,,,"m4 xác nhận đạt, Lead chuyển lại"
+Q030,clip_126,47,2,road_curb,,,,,"m4 xác nhận đạt, Lead chuyển lại"
+Q031,clip_158,0,4,drivable,,,,,
+Q032,clip_158,8,1,traffic_sign,,,,,
+Q033,clip_158,16,2,road_curb,,,,,
+Q034,clip_158,27,1,traffic_sign,,,,,
+Q035,clip_158,28,4,drivable,,,,,
+Q036,clip_158,30,2,road_curb,,,,,
+Q037,clip_158,37,1,traffic_sign,,,,,
+Q038,clip_158,47,4,drivable,,,,,
+Q039,clip_174,3,0,road_curb,,,,,
+Q040,clip_174,5,2,drivable,,,,,
+Q041,clip_174,7,1,road_curb,,,,,
+Q042,clip_174,18,2,drivable,,,,,
+Q043,clip_174,26,0,road_curb,,,,,
+Q044,clip_174,37,5,traffic_sign,,,,,
+Q045,clip_174,40,1,road_curb,,,,,
+Q046,clip_227,10,1,road_curb,,,,,"m2 xác nhận đạt, Lead chuyển lại"
+Q047,clip_227,10,2,drivable,,,,,"m2 xác nhận đạt, Lead chuyển lại"
+Q048,clip_227,14,0,road_curb,,,,,"m2 xác nhận đạt, Lead chuyển lại"
+Q049,clip_227,23,0,road_curb,,,,,"m2 xác nhận đạt, Lead chuyển lại"
+Q050,clip_227,25,2,drivable,,,,,"m2 xác nhận đạt, Lead chuyển lại"
+Q051,clip_227,28,1,road_curb,,,,,"m2 xác nhận đạt, Lead chuyển lại"
+Q052,clip_227,43,1,road_curb,,,,,"m2 xác nhận đạt, Lead chuyển lại"
+Q053,clip_227,47,2,drivable,,,,,"m2 xác nhận đạt, Lead chuyển lại"
+Q054,clip_406,0,2,drivable,,,,,"m2 xác nhận đạt, Lead chuyển lại"
+Q055,clip_406,1,0,road_curb,,,,,"m2 xác nhận đạt, Lead chuyển lại"
+Q056,clip_406,7,1,road_curb,,,,,"m2 xác nhận đạt, Lead chuyển lại"
+Q057,clip_406,27,0,road_curb,,,,,"m2 xác nhận đạt, Lead chuyển lại"
+Q058,clip_406,32,2,drivable,,,,,"m2 xác nhận đạt, Lead chuyển lại"
+Q059,clip_406,34,1,road_curb,,,,,"m2 xác nhận đạt, Lead chuyển lại"
+Q060,clip_406,35,2,drivable,,,,,"m2 xác nhận đạt, Lead chuyển lại"

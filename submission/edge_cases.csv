@@ -1,0 +1,13 @@
+ec_id,clip,frame,description,choices,triage,rule_id,cr_id,status
+EC-01,clip_086,0-49,"Vạch trắng R1: m1#0 dashed, m2#2 dashed, m3#1 solid",dashed | solid,A,R-LANE-02,,"đề xuất, chờ nhóm xác nhận"
+EC-02,clip_086,31-49,Vạch trắng R1: m2#2 lệch quá 20 px so với m1#0 và m3#1; tại y=673 f45: x m1/m2/m3 = 951/843/951,theo m1 và m3 | theo m2,A,R-LANE-02,,"đề xuất, chờ nhóm xác nhận"
+EC-03,clip_086,29-49,Vạch vàng L1 đổi liền sang đứt: m1#1+#6 và m3#0+#6 gán hai track; m2#6 một track solid,tách hai track theo style | một track một style,B,R-LANE-01;R-LANE-02,CR-01,Lead chốt 05/12: tách track theo đoạn vì lane.style không đổi trong một track; CR-01 chưa duyệt
+EC-04,clip_086,0-49,"Mép đường bên trái qua làn ngược chiều: chỉ m3#3 gán, 50 FP",gán | không gán,B,R-AREA-01,CR-02,"CR-02 chưa duyệt: không thêm giới hạn phía đường; áp dụng R-AREA-01 v0 (Lead xác nhận: m1, m2 thêm mép trái nếu đạt ngưỡng, m3 giữ)"
+EC-05,clip_086,42-48,"Mép phải bị xe máy che: m2#5 rút ngắn (144 px ở f45); m1#3, m3#2 vẽ xuyên chỗ che; không ai bật occluded",vẽ xuyên chỗ che và bật occluded | dừng ở điểm thấy cuối | outside,C,R-TRK-02;R-TRK-03,CR-03,CR-03 chưa duyệt: áp dụng occluded/outside của R-TRK-02 v0
+EC-06,clip_086,19-25,Biển cấm bị xe tải che hết: m1#2 giữ box (occluded f20-25); m3#7 giữ box occluded; m2 outside và tạo ID mới,"outside, ID mới | giữ box",A,R-TRK-02;R-TRK-04,,"đề xuất, chờ nhóm xác nhận"
+EC-07,clip_086,18-36,Cờ occluded của biển khi che một phần: f27 m3 không bật; f28-29 chỉ m1 bật; f36 chỉ m3 bật,bật khi che bất kỳ phần nào | có mức tối thiểu,B,R-TRK-02,,"đề xuất, chờ nhóm xác nhận"
+EC-08,clip_086,30-49,"Bảng xanh nhỏ cạnh biển cấm không ai gán; cao ước lượng bằng mắt khoảng 9 px (f30), 13 px (f40), 17 px (f45)",gán traffic_sign (information hoặc other) | không gán vì là bảng tên,B,R-SIGN-01;R-AMB-01,,"đề xuất, chờ nhóm xác nhận"
+EC-09,clip_086,42-49,"drivable của m2 lệch theo vạch trắng: IoU m2-m3 direct 0,76 và alternative 0,73 ở f49; m1-m2 0,745 và 0,635",theo m1 và m3 | theo m2,A,R-AREA-02,,"đề xuất, chờ nhóm xác nhận"
+EC-10,clip_086,"16-28,42-48","Box biển m1#2 lệch khỏi biển: f16-18 IoU với m2 0,10; 0,00; 0,00; f26-28 0,17; 0,28; 0,45; f42-47 box trễ","box sát mặt biển như m2, m3 | theo m1",A,R-SIGN-01,,"đề xuất, chờ nhóm xác nhận"
+EC-11,clip_086,29-49,"Màu vạch đoạn xa L1: m1#6 white; m2#6, m3#6 yellow",yellow | white,A,R-LANE-02,,"đề xuất, chờ nhóm xác nhận"
+EC-12,clip_086,0-49,"Hình học mép phải: m1#3 chỉ 2 điểm, lệch trên 5 px ở 49/50 frame so với m2#5 và 48/50 so với m3#2",thêm điểm theo đường cong mép | giữ 2 điểm,A,R-AREA-01,,"đề xuất, chờ nhóm xác nhận"
