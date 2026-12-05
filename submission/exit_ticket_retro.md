@@ -1,24 +1,14 @@
 # Exit ticket và retro · Day 20 · NHOM47
 
-Trạng thái: cả bốn thành viên đã đồng ý (05/12/2026). Đã có số liệu v1, team-gold, Phiếu QC 2 và gold_report.md.
-
 ## Tự chấm (7 điểm)
 
-Câu trả lời chung. Xác nhận của từng người ở bảng cuối mục này, dưới tài khoản GitHub hoặc bí danh của mình.
+1. **Chỉ số thay đổi rõ nhất?** α lane.style trên clip_086 tăng từ 0,037 (CI 95% [-0,091; 0,132]) lên 1,000 ([1,000; 1,000]). F1 gộp m1–m2 / m1–m3 / m2–m3: 0,86 / 0,87 / 0,84 → 0,98 / 0,99 / 0,99; ID switch: 3 / 0 / 5 → 0 / 0 / 0. V1 được sửa sau phản hồi, guideline không đổi.
+2. **Ca khó nhất?** Vạch vàng L1 đổi liền sang đứt ở clip_086 f29–49 (R-LANE-01/02, CR-01). V0 m1 và m3 gán 2 track, m2 gán 1 track solid; v1 cả 3 dùng 2 track. CR-01 vẫn chưa gửi, chưa duyệt.
+3. **Vì sao Release?** M4 quyết định ✓ Release theo mẫu QC2: 60 nhãn trên 7 clip, 0 lỗi nặng, 0 lỗi chính (0,0% ≤ 5%), 0 lỗi nhẹ, 0 ca mơ hồ chờ duyệt. F1 so team-gold của m1/m2/m3 là 1,00/0,98/0,99. Gold khởi tạo từ m1; m3 kiểm gold trên clip mình cũng gán; QC2 dùng overlay, không mở lại CVAT.
 
-1. Chỉ số đồng thuận nào thay đổi rõ nhất từ v0 sang v1? Ghi cả hai giá trị.
+Bốn thành viên đã đồng ý với 3 câu trả lời chung ngày 05/12/2026:
 
-   Trả lời: Krippendorff α của lane.style trên clip_086 đổi từ 0,037 (CI 95% [-0,091; 0,132]) ở v0 lên 1,000 (CI [1,000; 1,000]) ở v1. F1 gộp m1-m2 / m1-m3 / m2-m3: 0,86 / 0,87 / 0,84 → 0,98 / 0,99 / 0,99; ID switch: 3 / 0 / 5 → 0 / 0 / 0. v1 được sửa sau khi đã so ba bản v0, guideline không đổi.
-
-2. Quy tắc hoặc ca biên nào khó xử lý nhất? Ghi Rule ID hoặc CR ID và một clip/frame minh họa.
-
-   Trả lời: R-LANE-01, R-LANE-02 (CR-01, chưa duyệt), clip_086 f29-49: vạch vàng L1 đổi từ liền sang đứt. Ở v0, m1 và m3 gán hai track, m2 gán một track solid; ID switch m1-m2 = 3 và m2-m3 = 5 đến từ vạch này (mỗi cặp còn 1 lần chiều ngược ở traffic_sign, không làm đổi số lớn hơn). Ở v1 cả ba gán hai track, ID switch 0.
-
-3. Nhóm quyết định Release, Hold hay Rework? Dẫn cỡ mẫu và số liệu QC giải thích quyết định.
-
-   Trả lời: ✓ Release. Mẫu 60 nhãn trên 7 clip; 0 lỗi nặng, lỗi chính 0,0% (ngưỡng 5%), 0 lỗi nhẹ, 0 ca mơ hồ chờ duyệt. F1 so với team-gold: m1 1,00 (không độc lập vì gold khởi tạo từ v1 của m1), m2 0,98, m3 0,99. Giới hạn: QC2 kiểm trên overlay dựng từ XML v1; m3 kiểm clip mình cũng gán.
-
-| Tài khoản GitHub hoặc bí danh | Câu 1 | Câu 2 | Câu 3 |
+| Thành viên | Câu 1 | Câu 2 | Câu 3 |
 |---|---|---|---|
 | PHai237 (m1) | đồng ý | đồng ý | đồng ý |
 | hung-1503 (m2) | đồng ý | đồng ý | đồng ý |
@@ -27,16 +17,6 @@ Câu trả lời chung. Xác nhận của từng người ở bảng cuối mụ
 
 ## Retro nhóm (3 điểm)
 
-Cả nhóm đã đồng ý.
-
-1. Bước nào trong quy trình nhóm muốn giữ lại? Vì sao?
-
-   Gán độc lập clip_086 rồi đo IAA trước khi sửa. F1 gộp 0,84-0,87 nhưng lane.style α chỉ 0,037, nên bất đồng về style lộ ra dù F1 cao; từ đó lập được 12 ca trong edge_cases.csv.
-
-2. Bước nào khiến nhóm mất thời gian hoặc bất đồng nhiều nhất? Nêu một tình huống cụ thể.
-
-   Quản lý bản xuất v0: XML của m1 xuất lúc 17:41 ngày 04/12 bị bản 19:32 ghi đè, phải dựng lại và đối chiếu SHA-256 (khớp 1/1 tệp). Bất đồng nhiều nhất về nhãn: lane.style trên clip_086, 56,8% đồng ý thô trên 97 đơn vị.
-
-3. Lần sau nhóm sẽ đổi việc gì và ai sẽ phụ trách?
-
-   Đề xuất: xuất v0 một lần, sao lưu và ghi SHA-256 ngay (Data lead, m1); xác nhận nguồn pre-label và kênh duyệt CR trước Round 1, vì lần này có 0 nguồn pre-label và 0/3 CR được duyệt (nhóm trưởng, m1); đếm số track ngay sau mỗi lần xuất, vì một bản xuất của clip_406 (5193 byte) có 0 track và phải xuất lại, bản sau có 4 track (mỗi annotator, m1 kiểm khi nhận).
+1. **Giữ bước nào?** Giữ việc gán độc lập rồi đo IAA. V0 có F1 0,84–0,87 nhưng α lane.style chỉ 0,037; nhờ xem từng chỉ số, nhóm ghi được 12 ca khó.
+2. **Mất thời gian ở đâu?** Bản v0 của m1 bị xuất đè; nhóm phải khôi phục 1 tệp khớp SHA-256 rồi đo lại. Về nhãn, lane.style chỉ đạt 56,8% đồng ý thô trên 97 đơn vị ở v0.
+3. **Lần sau đổi gì, ai phụ trách?** M1 lưu riêng v0 và checksum ngay khi nhận; mỗi annotator kiểm số track sau khi xuất. Nhóm trưởng kiểm tra sớm nguồn pre-label và kênh CR, vì lần này có 0 nguồn pre-label và 0/3 CR được duyệt.

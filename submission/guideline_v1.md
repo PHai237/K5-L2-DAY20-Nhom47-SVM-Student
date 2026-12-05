@@ -31,4 +31,4 @@ Bản v1, quy tắc như v0. Chỉ gán phần tử đường, không gán xe, n
 
 **R-AMB-01** Khi gặp ca chưa có quy tắc thì ghi clip, frame vào edge_cases.csv và gửi CR; không tự đặt quy tắc. Còn để ngỏ: mép đường không có vỉa hè; position của hai đường trong vạch kép; cụm đèn hiện nhiều màu cùng lúc; biển quay ngược hoặc nghiêng nhiều.
 
-Ví dụ và gán thử 3 frame: Round 1 đã xong, không có kết quả gán thử được ghi nhận; không bổ sung hồi tố. Pre-label: Coach chưa cung cấp hoặc xác nhận nguồn. Nguồn quy tắc: Road v2.0, repo lab, nhóm thống nhất. Dùng nguyên Rule ID ở edge case, CR, changelog, QC.
+Gán thử 3 frame: chưa có kết quả được lưu. Pre-label: chưa có nguồn được chỉ định. Nguồn quy tắc: Road v2.0, repo lab và thống nhất của nhóm.

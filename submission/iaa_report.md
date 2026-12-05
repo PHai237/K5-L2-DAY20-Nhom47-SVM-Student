@@ -190,72 +190,33 @@ CI bootstrap lấy mẫu lại theo track-frame trong clip này. Các frame li�
 
 ## Phân tích bất đồng
 
-Trạng thái: bản phân tích đề xuất, chờ nhóm xác nhận. Phân loại: A = một người sai; B = quy tắc mơ hồ; C = khung hình quá khó nên không gán cũng hợp lệ. Frame đánh từ 0 đến 49. Nhận định hình ảnh dựa trên frame gốc và overlay, chưa mở lại trong CVAT. Có 12 ca trong edge_cases.csv; mục 1-3 dưới đây mô tả ba nhóm bất đồng chính ở v0, so sánh với v1 nằm ở cuối.
+Nhóm đối chiếu XML v0/v1 và ảnh overlay trên clip_086, frame 0–49. Dưới đây là 3 bất đồng tiêu biểu trong 12 ca của edge_cases.csv. A: một người sai; B: quy tắc mơ hồ; C: khung hình quá khó. Kết quả phân xử của m4 được ghi riêng trong [team_gold_log.md](team_gold_log.md).
 
-### Lịch sử khôi phục bản v0 của m1 (ngày 05/12/2026)
+### 1. Vạch vàng đổi liền sang đứt — EC-03, loại B
 
-- Bản xuất lần 1 lúc 17:41 ngày 04/12: SHA-256 `bf2ee180035cc27f65f1c263f2e7c62fc31297c38100bc72659c4e6df6faa659`. Đây là baseline chính thức theo quyết định của Lead.
-- Bản xuất lần 2 lúc 19:32 ngày 04/12 đã ghi đè lần 1: SHA-256 `e5110c3f088e9e77ebaa5149522a5bc7d137b164c82a6b88f866566c274f9371`. Giữa hai lần, m1 đã nhận danh sách ứng viên lỗi tự động trên bản lần 1 (khi đó XML của m3 đã có trên máy, XML của m2 chưa có), nên bản lần 2 không còn là gán độc lập trước phản hồi.
-- Tệp lần 1 không được giữ nguyên khi bị ghi đè. Nó được dựng lại từ một bản sao cục bộ của lần xuất 1 (chuẩn hóa xuống dòng CRLF) và khớp từng byte với SHA-256 đã ghi lúc 18:53, trước khi lần xuất 2 xảy ra. Bản lần 2 được giữ làm bản sao lưu ở máy.
-- Nhãn trên CVAT không bị thay đổi; các sửa đổi sau 17:41 thuộc về v1. XML v0 của m2, m3 không đổi. Toàn bộ số đo phía trên được tính lại từ ba XML này.
+clip_086 f29–49, R-LANE-01 và R-LANE-02: m1 và m3 gán đoạn liền, đoạn đứt thành 2 track; m2 dùng 1 track solid. Ở v0, việc ghép track trên vạch này tạo 3 ID switch ở cặp m1–m2 và 5 ở m2–m3. Ở v1, cả 3 người dùng 2 track, lane.style khớp hoàn toàn và ID switch về 0. Đây là cách áp dụng thuộc tính style cố định theo track; CR-01 vẫn chưa gửi, chưa duyệt, không phải quy tắc mới được phê duyệt.
 
-### 1. lane trên clip_086: style (α = 0,037) và vị trí
+### 2. Mép đường bên kia làn ngược chiều — EC-04, loại B
 
-| Mẫu lane.style (m1, m2, m3) | Số đơn vị | Vạch |
-|---|---|---|
-| dashed, dashed, solid | 31 | trắng R1 |
-| dashed, không khớp, solid | 19 | trắng R1, f31-49 |
-| solid, solid, solid | 30 | vàng L1 |
-| dashed, solid, dashed | 12 | vàng L1, đoạn xa |
-| solid, không khớp, solid | 4 | vàng L1 |
-| dashed, không khớp, dashed | 1 | vàng L1 |
+clip_086 f0–49, R-AREA-01: v0 chỉ m3 gán mép trái, tạo 50 FP khi so với mỗi bản còn lại; F1 road_curb m1–m3 và m2–m3 đều 0,67. V1 cả 3 người gán mép trái theo R-AREA-01, không thêm giới hạn phía đường khi CR-02 chưa duyệt. F1 road_curb lên 0,96 và 0,95. Cờ occluded của mép trái vẫn khác ở 50/50 frame: m1, m3 bật, m2 tắt. M4 giữ occluded bật cả clip trong team-gold vì mép bị che; F1 hình học không phản ánh khác biệt này.
 
-97 đơn vị, đồng ý thô 56,8%, CI 95% [-0,091; 0,132].
+### 3. Biển bị che hoàn toàn — EC-06, loại A
 
-- **Vạch trắng R1, f0-49 (EC-01, đề xuất A, R-LANE-02).** m1 #0 = dashed, m2 #2 = dashed, m3 #1 = solid. Frame f0, f16, f31, f45 thấy các đoạn vạch rời. Mô phỏng (không phải kết quả đo): chỉ đổi style m3 #1 thành dashed thì α = 0,815, kappa m1-m3 = 1,00.
-- **Vị trí vạch trắng, f31-49 (EC-02, đề xuất A, R-LANE-02).** m2 #2 không khớp m1 #0 và m3 #1 trong 19 frame. Tại y = 673, f45: x của m1/m2/m3 = 951/843/951; f49: 997/843/976. IoU drivable của m2 giảm theo (EC-09).
-- **Vạch vàng L1 đổi liền sang đứt, f29-49 (EC-03, đề xuất B, CR-01).** m1 #1 solid f0-41 và #6 dashed f29-49; m3 #0 solid f0-41 và #6 dashed f29-49; m2 chỉ #6 solid f0-49. Guideline v0 chưa quy định điểm chuyển.
-- **lane.color α = 0,805 (EC-11, đề xuất A).** m1 #6 gán white f29-49, m2 #6 và m3 #6 gán yellow; ảnh thấy vạch màu vàng. Kappa m1-m2 và m1-m3 = 0,64.
+clip_086 f19–25, R-TRK-02 và R-TRK-04: v0 m1 và m3 vẫn giữ box, m2 đặt outside rồi tạo ID mới từ f26. Biển vắng 7 frame, vượt giới hạn dùng lại ID là 5 frame. Ở v1, cả 3 bản không có box f19–25 và tách track f0–18, f26–49. M4 giữ cách tách này; tại f29, m4 tắt occluded vì biển không bị che.
 
-### 2. road_curb: F1 0,67 (m1-m3, m2-m3) và độ lệch 10,8-12,2 px
+### So sánh hai vòng
 
-- **Mép trái bên kia làn ngược chiều, f0-49 (EC-04, đề xuất B, CR-02).** Chỉ m3 #3 gán, tạo 50 FP với mỗi người còn lại. Mô phỏng bỏ m3 #3: F1 road_curb = 1,00 ở cả hai cặp. R-AREA-01 không giới hạn phía đường.
-- **Mép phải bị xe máy che (EC-05, đề xuất C, CR-03).** Cả ba gán f0-49, không ai bật occluded. Ở f42-48, m2 #5 rút ngắn polyline (360 px ở f41, 144 px ở f45, 416 px ở f49); m1 #3 và m3 #2 vẽ xuyên qua chỗ che (506 px và 492 px ở f45).
-- **Hình học của m1 (EC-12, đề xuất A, R-AREA-01).** m1 #3 dùng 2 điểm, m2 #5 4-5 điểm, m3 #2 5-7 điểm. Lệch trên 5 px: m1-m2 49/50 frame (max 14,8 px), m1-m3 48/50 (max 17,8 px), m2-m3 9/50. Tỷ lệ đạt không quá 5 px: 0,02; 0,04; 0,82.
-
-### 3. traffic_sign và ID switch (m1-m2: 3; m2-m3: 5; m1-m3: 0)
-
-| Cặp | Frame đổi ghép | Nguồn |
-|---|---|---|
-| m1-m2 | f30, f37, f42 (m2 #6 nhảy giữa m1 #1 và #6); chiều ngược lại 1 lần ở f29 (traffic_sign) | số 3 đến từ vạch vàng (EC-03) |
-| m2-m3 | f29, f31, f34, f38, f39 (m2 #6 nhảy giữa m3 #0 và #6); chiều ngược lại 1 lần ở f26 (traffic_sign) | số 5 đến từ vạch vàng (EC-03) |
-
-Script lấy số lớn hơn của hai chiều. ID switch trên 100 track-frame: 1,15; 0,00; 1,82.
-
-- **Box của m1 lệch khỏi biển (EC-10, đề xuất A, R-SIGN-01).** F1 traffic_sign m1-m2 0,65, m1-m3 0,62, trong khi m2-m3 0,92. m1 #2 không khớp ở f16-28 và f42-47 (m1-m3, 19 frame). Ở f16-18 biển còn thấy nhưng IoU m1-m2 là 0,10; 0,00; 0,00; ở f26-28 là 0,17; 0,28; 0,45; ở f42-47 box m1 trễ về bên phải biển.
-- **Biển bị che hoàn toàn, f19-25 (EC-06, đề xuất A, R-TRK-02, R-TRK-04).** m1 #2 và m3 #7 giữ box; m2 đặt outside và tạo track mới (#1 f0-18, #0 f26-49). Vắng 7 frame, lớn hơn 5, nên cách của m2 đúng quy tắc v0. XML ghi source = semi-auto cho hai track của m2; cần m2 cho biết cách tạo.
-
-### Đề xuất thay đổi
-
-CR-01 (EC-03), CR-02 (EC-04), CR-03 (EC-05) nằm trong cr_form.csv. Coach không cung cấp form hoặc phản hồi duyệt, nên cả ba chưa gửi, chưa được duyệt; guideline v1 giữ nội dung v0. Hướng xử lý ở v1 do Lead chốt ngày 05/12:
-
-- EC-03: lane.style không đổi theo frame trong một track, nên đoạn liền và đoạn đứt được gán thành track riêng, như cách nhóm đã làm ở các lab trước. Đây không phải CR-01 được duyệt.
-- EC-04: không thêm giới hạn mới cho road_curb; áp dụng R-AREA-01 của v0.
-- EC-05: áp dụng quy tắc occluded và outside đã có ở R-TRK-02 của v0.
-
-### So sánh v0 → v1 (cùng clip_086, 50 frame, cùng ba người; quy tắc v1 giống v0)
-
-| Chỉ số (m1-m2 / m1-m3 / m2-m3) | v0 | v1 |
+| Chỉ số (m1–m2 / m1–m3 / m2–m3) | v0 | v1 |
 |---|---|---|
 | F1 gộp | 0,86 / 0,87 / 0,84 | 0,98 / 0,99 / 0,99 |
-| F1 lane | 0,76 / 1,00 / 0,76 | 1,00 / 1,00 / 1,00 |
-| F1 road_curb | 1,00 / 0,67 / 0,67 | 0,94 / 0,96 / 0,95 |
-| F1 traffic_sign | 0,65 / 0,62 / 0,92 | 1,00 / 1,00 / 1,00 |
 | Lệch road_curb (px) | 10,8 / 12,2 / 3,8 | 2,7 / 3,8 / 2,3 |
 | Kappa lane.style | 0,64 / 0,24 / -0,37 | 1,00 / 1,00 / 1,00 |
-| ID switch trên 100 track-frame | 1,15 / 0,00 / 1,82 | 0,00 / 0,00 / 0,00 |
+| ID switch /100 track-frame | 1,15 / 0,00 / 1,82 | 0,00 / 0,00 / 0,00 |
 
-α lane.style 0,037 → 1,000; α lane.color 0,805 → 1,000 (113 đơn vị, 3 người).
+α lane.style tăng từ 0,037 (CI 95% [-0,091; 0,132]) lên 1,000 ([1,000; 1,000]); lane.color từ 0,805 lên 1,000. V1 được sửa sau khi so 3 bản v0, trong khi 0/3 CR được duyệt và guideline giữ nguyên. Mức tăng thể hiện sự thống nhất sau phản hồi, chưa chứng minh hiệu quả độc lập của guideline. Các đơn vị bootstrap là track-frame trong cùng clip, có thể phụ thuộc theo thời gian. Không đo được kappa/α traffic_light.color vì không có cặp đèn trên overlap; traffic_sign.group chỉ có 1 giá trị nên không xác định.
 
-- v1 được sửa theo danh sách thao tác suy ra từ so sánh ba bản v0, trong khi guideline không đổi (0/3 CR được duyệt). Mức tăng cho thấy ba bản hội tụ sau phản hồi; không dùng làm bằng chứng guideline tự nó cho kết quả độc lập như vậy.
-- Còn lại chủ yếu ở road_curb: mép phải f43-49 chỉ m2 và m3 gán; cờ occluded của mép trái khác nhau ở 50/50 frame (m1, m3 bật, m2 không); hình học mép phải lệch trên 5 px ở 19, 26 và 9 frame (m1-m2, m1-m3, m2-m3). F1 không đo cờ occluded.
+Ba CR chưa gửi, chưa duyệt do chưa có kênh form hoặc phản hồi Coach được ghi nhận. Cả 3 chưa có bằng chứng xác định riêng người đề xuất, nên cột proposer để trống. CR-03 không được áp dụng như quy tắc mới; v1 dùng occluded/outside của R-TRK-02. Chưa xác định được cách tạo 2 track traffic_sign source=semi-auto của m2 v0; không tính chúng là nguồn pre-label.
+
+### Bằng chứng baseline v0
+
+V0 của m1 dùng lần xuất 17:41 ngày 04/12, trước phản hồi. Sau khi bị bản 19:32 ghi đè, nhóm khôi phục từ bản sao và đối chiếu khớp SHA-256 đã lưu lúc 18:53: `bf2ee180035cc27f65f1c263f2e7c62fc31297c38100bc72659c4e6df6faa659`. Bản 19:32 đã nhận phản hồi nên bị loại khỏi baseline, SHA-256 `e5110c3f088e9e77ebaa5149522a5bc7d137b164c82a6b88f866566c274f9371`. Không sửa nhãn v0 của m2, m3. Mã băm đầu vào ở các bảng trên tính sau scrub và chuẩn hóa CRLF thành LF; vì vậy khác mã băm byte của bản lưu cục bộ.

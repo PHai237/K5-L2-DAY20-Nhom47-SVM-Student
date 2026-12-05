@@ -1,7 +1,5 @@
 # Changelog guideline v0 → v1
 
-Mỗi dòng trỏ tới một đề xuất (CR) đã được Coach hoặc người được chỉ định duyệt. Ghi CR chờ duyệt hoặc bị từ chối vào nhật ký đề xuất và tiếp tục dùng quy tắc hiện hành.
-
-Nếu chưa áp dụng CR nào, thay bảng mẫu bên dưới bằng một dòng `Chưa áp dụng thay đổi`.
-
 Chưa áp dụng thay đổi
+
+Cả 3 CR chưa gửi, chưa duyệt. Guideline v1 giữ nguyên quy tắc v0.
